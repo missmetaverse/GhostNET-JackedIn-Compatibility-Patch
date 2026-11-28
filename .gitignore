@@ -1,0 +1,41 @@
+# Game and mod logs
+*.log
+
+# Local databases
+*.sqlite
+*.sqlite3
+*.db
+
+# Backup files
+*.bak
+*.backup
+*.old
+backups/
+
+# Original mod archives and assets
+*.archive
+*.zip
+*.7z
+*.rar
+
+# Modified redscript distribution pending permission
+*.reds
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local editor settings
+.vscode/
+.idea/
+
+# Local configuration and credentials
+.env
+.env.*
+local/
+
+# Temporary development files
+*.tmp
+*.temp
+temp/
