@@ -1,76 +1,29 @@
 # Known Issues
 
-## Resolved in Local Testing
+## Blurred Screen and Stuck Netrunner Chair After a Breach
 
-### Shared JackedIn Input Conflict
-GhostNET intercepts JackedIn's existing breach activation function, preventing access to the player's configured breach minigame.
+After exiting a breach minigame, particularly Hack The Corps, the screen may occasionally remain blurry and the player may be unable to stand up from the netrunner chair.
 
-Status: Resolved in local proof-of-concept testing.
+**Workaround:** press **E** to re-enter the breach minigame, then exit again.
 
-### Independent GhostNET Activation
-GhostNET originally shared JackedIn's existing activation key.
+This was observed with both the earlier CET workaround and the native v1.0.0 input implementation. The underlying cause is unconfirmed.
 
-Status: Resolved using an independent CET hotkey.
+Tracked on GitHub: [GhostPatcher issues](https://github.com/missmetaverse/GhostPatcher/issues)
 
-### Duplicate Redscript Compilation Errors
-Additional copies of JackedInSystem.reds encountered during local development caused duplicate class definitions and compilation failures.
+## Street Breach Launches Instead of a Corporate Breach
 
-Status: Resolved by removing duplicate scripts and redeploying the mods.
+GhostNET's original dispatch tries a queued street breach before a corporate breach. GhostPatcher preserves this order, so a street breach may launch when you expect a corporate one.
 
-## Open Issues
+**Workaround:** check your queued targets on the GhostNET website, and cancel the street target if you want to run the corporate breach.
 
-### Hacking Interface Cleanup
-A temporary blurred-screen and input-state issue was observed when exiting HackTheCorps during compatibility testing.
+## Mod Updates
 
-Entering and exiting the breach minigame a second time restored normal gameplay in the observed instance.
+GhostNET or JackedIn updates may replace `JackedInSystem.reds` or change the methods GhostPatcher uses. After updating either mod, confirm GhostPatcher still overwrites both, and check for a GhostPatcher update.
 
-The underlying cause requires further investigation.
+## Untested Breach Minigames
 
-### Street Breach Support
-The verified CET command directly invokes GhostNET's corporate breach function.
-
-Independent street breach functionality has not yet been verified.
-
-### Activation Context Validation
-The direct CET command does not independently enforce all original chair, workspot, and hacking-session checks.
-
-GhostNET should eventually expose a dedicated entry point that validates the player's activation context before initiating a breach.
-
-### Additional Breach Minigames
-The compatibility modification preserves JackedIn's original execution path.
-
-HackTheCorps was used to validate the initial proof of concept. Additional JackedIn-based breach minigames require individual compatibility testing.
-
-### Native Keybinding Support
-The current workaround relies on Custom CET Hotkeys.
-
-Native keybinding registration is planned to eliminate this additional dependency.
-
-### Future Mod Updates
-GhostNET or JackedIn updates may overwrite the compatibility modification or change relevant methods.
-
-Version-specific compatibility testing is required after updates.
+GhostPatcher preserves JackedIn's original activation path, so other JackedIn-based breach minigames should work. Only Hack The Corps has been tested so far. Compatibility reports are welcome.
 
 ## Reporting Issues
 
-Please include:
-- Cyberpunk 2077 version
-- GhostNET version
-- JackedIn version
-- Installed breach minigame or hacking replacement
-- Other installed netrunning mods
-- Mod manager
-- Relevant file conflict rules
-- Configured activation keys
-- Steps to reproduce
-- Expected behavior
-- Actual behavior
-- Relevant CET or redscript errors
-- Screenshots, where applicable
-
-Do not include private information or redistribute original mod archives.
-
-## Project Status
-Working local proof of concept.
-
-Broader compatibility testing, native implementation, and distribution of modified redscript remain pending.
+Please include your game version, GhostNET and JackedIn versions, breach minigame, other netrunning mods, mod manager and load order, steps to reproduce, and any redscript errors.

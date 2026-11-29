@@ -18,7 +18,7 @@ backups/
 *.7z
 *.rar
 
-# Modified redscript distribution pending permission
+# Third-party and patched source files (distributed through Nexus Mods only)
 *.reds
 
 # Operating system files
@@ -39,3 +39,7 @@ local/
 *.tmp
 *.temp
 temp/
+
+# Build output
+dist/
+src/
